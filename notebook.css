@@ -126,7 +126,6 @@ body:not(.is-reading) :is(.bar,.cta-sources,footer) {display:none}
   padding:clamp(20px,5vw,86px);background:#08087a;
   background-image:radial-gradient(ellipse at 72% 42%,#3036bd 0%,#14158f 42%,#09096c 80%);
 }
-.ribbon-stage {position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .chapter-index header {padding-bottom:14px}.chapter-index h1 {font:500 clamp(16px,2vw,24px)/1.25 var(--serif);letter-spacing:.04em}
 .chapter-index .chapter-panel {display:flex;align-items:center;position:relative;margin:0;max-width:49%;min-height:52svh;padding:6vh 0}
 .chapter-index .chapter-panel[hidden] {display:none}
@@ -186,7 +185,7 @@ main>section:is(#course,#slides,#myth,#interview) {border:0;padding-top:0}
   .bar .wrap {justify-content:space-between}.bar nav a {display:inline-block!important}
 }
 @media print {
-  .film-opening,.bar,.chapter-index,.ribbon-stage,.read-next {display:none!important}
+  .film-opening,.bar,.chapter-index,.read-next {display:none!important}
   main>section[hidden] {display:block}.myth-grid {color:black;background:white;width:100%;margin:0}
   .take>header {position:static}.take>header :is(h4,small,p) {color:black}
 }
@@ -195,4 +194,36 @@ html:has(#chapters:target) { scroll-padding-top:0 }
 @media screen and (prefers-reduced-motion:no-preference) {
   .is-reading main>section:not([hidden]) .story-type h2 { animation:chapter-title-in .75s cubic-bezier(.19,1,.22,1) both }
   @keyframes chapter-title-in { from {opacity:.1;clip-path:inset(0 0 80% 0)} to {opacity:1;clip-path:inset(0)} }
+}
+
+/* The text and the miniature share one stage. Give the actor a row of her own on phones. */
+.chapter-index .chapter-panel {
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:center;
+  gap:clamp(14px,3vw,52px);max-width:none;padding:clamp(12px,2vh,30px) 0;min-height:52svh;
+}
+.chapter-index .chapter-panel[hidden]{display:none}
+.chapter-scene {
+  justify-self:center;position:relative;isolation:isolate;width:min(100%,59svh,720px);aspect-ratio:1;
+  pointer-events:none;user-select:none;
+}
+.chapter-panel .chapter-scene img,.chapter-scene canvas {
+  display:block;position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:1;
+  object-fit:contain;background:transparent;
+}
+.chapter-scene:has(canvas) img{visibility:hidden}
+.chapter-scene::before {
+  content:"";position:absolute;inset:14% -5% -1%;z-index:-1;
+  background:radial-gradient(ellipse at 50% 62%,#777bea3b,transparent 65%);
+}
+.chapter-scene::after {
+  content:"";position:absolute;z-index:-1;bottom:2.5%;left:15%;width:70%;height:4%;
+  border-radius:50%;background:radial-gradient(ellipse,#08074072,transparent 68%);filter:blur(3px);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .chapter-panel:not([hidden]) .chapter-scene{animation:actor-arrives .72s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes actor-arrives{from{opacity:0;transform:translate3d(3%,3%,0) scale(.965)}to{opacity:1;transform:none}}
+}
+@media(max-width:759px){
+  .chapter-index .chapter-panel{grid-template-columns:1fr;align-content:center;gap:4px;padding:12px 0 18px;min-height:0}
+  .chapter-scene{grid-row:1;width:min(100%,39svh,350px)}
 }
