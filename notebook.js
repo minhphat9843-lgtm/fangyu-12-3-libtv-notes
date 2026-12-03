@@ -66,7 +66,7 @@
   });
   const observer = new IntersectionObserver(entries => {
     if(entries[0].isIntersecting) {
-      if (!frame.hasAttribute('src')) frame.src='opening.html';
+      if (!frame.hasAttribute('src')) frame.src='opening.html?v=marimba-4ff2b493';
     } else if (frame.hasAttribute('src')) {
       frame.removeAttribute('src');
     }
